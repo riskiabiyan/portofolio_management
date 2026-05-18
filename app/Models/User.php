@@ -21,6 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'picture',
         'description',
         'link_whatsapp',
         'link_github',
@@ -47,4 +48,10 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    public function getPictureUrlAttribute(){
+        return $this->picture ? asset(\Illuminate\Support\Facades\Storage::url($this->picture)) : asset('images/default-avatar.jpg');
+    }
+
+    protected $appends = ['picture_url'];
 }

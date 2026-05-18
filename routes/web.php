@@ -1,6 +1,12 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Models\Certificates;
+use App\Models\Educations;
+use App\Models\Experiences;
+use App\Models\Projects;
+use App\Models\Services;
+use App\Models\User;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -16,12 +22,30 @@ use Inertia\Inertia;
 |
 */
 
-Route::get('/', function () {
+Route::get('/welcome', function () {
     return Inertia::render('Welcome', [
         'canLogin' => Route::has('login'),
         'canRegister' => Route::has('register'),
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
+    ]);
+});
+
+Route::get('/', function () {
+    $user = User::first();
+    $services = Services::all();
+    $educations = Educations::orderBy('start_date', 'desc')->get();
+    $experiences = Experiences::orderBy('start_date', 'desc')->get(); 
+    $projects = Projects::with('tech_stacks')->latest()->take(5)->get();
+    $certificates = Certificates::orderBy('date_event', 'desc')->get();
+
+    return Inertia::render('Home', [
+        'user' => $user,
+        'services' => $services,
+        'educations' => $educations,
+        'experiences' => $experiences,
+        'projects' => $projects,
+        'certificates' => $certificates,
     ]);
 });
 

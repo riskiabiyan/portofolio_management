@@ -6,6 +6,7 @@ use App\Filament\Resources\UserResource\Pages;
 use App\Filament\Resources\UserResource\RelationManagers;
 use App\Models\User;
 use Filament\Forms;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
@@ -44,6 +45,11 @@ class UserResource extends Resource
                 Forms\Components\TextInput::make('link_instagram')
                     ->maxLength(255)
                     ->default(null),
+                FileUpload::make('picture')
+                    ->label('Picture')
+                    ->image()
+                    ->directory('avatars')
+                    ->maxSize(3024),
             ]);
     }
 
