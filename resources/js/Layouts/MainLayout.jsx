@@ -12,10 +12,10 @@ export default function MainLayout({ children }) {
     ];
 
     return (
-        <div className="min-h-screen bg-slate-900 text-slate-100">
+        <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col">
             <nav className="sticky top-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800 py-3 sm:py-4 px-4 sm:px-6">
                
-                <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:justify-between items-center gap-3 sm:gap-0">
+                <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:justify-between items-center gap-3 sm:gap-0">
    
                     <div className="flex items-center gap-2 sm:gap-3">
                         <img
@@ -46,7 +46,7 @@ export default function MainLayout({ children }) {
                 </div>
             </nav>
 
-            <main className="max-w-6xl mx-auto px-6 py-12">
+            <main className="max-w-7xl w-full mx-auto px-6 py-10 flex-1">
                 {children}
             </main>
 

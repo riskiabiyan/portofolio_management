@@ -89,8 +89,8 @@ export default function Home({ user, services, educations, experiences, projects
                             className="w-24 h-24 rounded-full object-cover border-2 border-blue-500 shadow-md"
                         />
                         <div className="space-y-2">
-                            <h2 className="text-2xl font-bold text-white">{user?.name || "Riski Abiyantoro"}</h2>
-                            <p className="text-sm text-slate-400 leading-relaxed">
+                            <h2 className="text-3xl font-bold text-white">{user?.name || "Riski Abiyantoro"}</h2>
+                            <p className="text-base text-slate-400 leading-relaxed">
                                 {user?.description || "Manning Agency Staff, Programmer, and Operational."}
                             </p>
                             {/* SOSIAL MEDIA ICONS */}
@@ -114,14 +114,14 @@ export default function Home({ user, services, educations, experiences, projects
 
                     {/* CARD 2: MY SERVICES */}
                     <div className="space-y-4">
-                        <div className="bg-slate-950/40 p-3 rounded-xl border border-slate-800 text-base font-bold text-slate-300">
+                        <div className="bg-slate-950/40 p-3 rounded-xl border border-slate-800 text-lg font-bold text-slate-300">
                             My Services
                         </div>
                         <div className="space-y-3">
                             {services?.map((service, index) => (
                                 <div key={service.id} className="bg-slate-800/40 p-5 rounded-xl border border-slate-800/60 transition-all duration-300 hover:border-blue-500 hover:bg-slate-800/60 hover:shadow-lg hover:shadow-blue-500/10">
-                                    <h4 className="font-semibold text-white text-sm">{index + 1}. {service.title}</h4>
-                                    <p className="text-xs text-slate-400 mt-1 leading-relaxed">{service.description}</p>
+                                    <h4 className="font-semibold text-white text-base">{index + 1}. {service.title}</h4>
+                                    <p className="text-sm text-slate-400 mt-1 leading-relaxed">{service.description}</p>
                                 </div>
                             ))}
                         </div>
@@ -129,17 +129,17 @@ export default function Home({ user, services, educations, experiences, projects
 
                     {/* CARD 3: EDUCATION BACKGROUND */}
                     <div className="space-y-4">
-                        <div className="bg-slate-950/40 p-3 rounded-xl border border-slate-800 text-base font-bold text-slate-300">
+                        <div className="bg-slate-950/40 p-3 rounded-xl border border-slate-800 text-lg font-bold text-slate-300">
                             Education Background
                         </div>
                         <div className="space-y-3">
                             {educations?.map((edu) => (
                                 <div key={edu.id} className="bg-slate-800/40 p-5 rounded-xl border border-slate-800/60 transition-all duration-300 hover:border-blue-500 hover:bg-slate-800/60 hover:shadow-lg hover:shadow-blue-500/10">
                                     <div>
-                                        <h4 className="font-semibold text-white text-sm">{edu.name}</h4>
-                                        <p className="text-xs text-slate-400 mt-1">{formatEducationPeriod(edu)}</p>
-                                        <span className="text-[11px] text-slate-500 block">{edu.duration}</span>
-                                        <p className="text-xs text-slate-400 pt-1 leading-relaxed">{edu.city}, {edu.country}</p>
+                                        <h4 className="font-semibold text-white text-base">{edu.name}</h4>
+                                        <p className="text-sm text-slate-400 mt-1">{formatEducationPeriod(edu)}</p>
+                                        <span className="text-xs text-slate-500 block">{edu.duration}</span>
+                                        <p className="text-sm text-slate-400 pt-1 leading-relaxed">{edu.city}, {edu.country}</p>
                                     </div>
                                 </div>
                             ))}
@@ -148,16 +148,16 @@ export default function Home({ user, services, educations, experiences, projects
 
                     {/* CARD 4: EXPERIENCE */}
                     <div className="space-y-4">
-                        <div className="bg-slate-950/40 p-3 rounded-xl border border-slate-800 text-base font-bold text-slate-300">
+                        <div className="bg-slate-950/40 p-3 rounded-xl border border-slate-800 text-lg font-bold text-slate-300">
                             Experience
                         </div>
                         <div className="space-y-3">
                             {experiences?.map((exp) => (
                                 <div key={exp.id} className="bg-slate-800/40 p-5 rounded-xl border border-slate-800/60 space-y-1 transition-all duration-300 hover:border-blue-500 hover:bg-slate-800/60 hover:shadow-lg hover:shadow-blue-500/10">
-                                    <h4 className="font-semibold text-white text-sm">{exp.position} at {exp.company_name}</h4>
-                                    <span className="text-xs text-slate-400 block">{formatExperiencePeriod(exp)}</span>
-                                    <span className="text-[11px] text-slate-500 block">{exp.duration}</span>
-                                    <p className="text-xs text-slate-400 pt-1 leading-relaxed">{exp.description}</p>
+                                    <h4 className="font-semibold text-white text-base">{exp.position} at {exp.company_name}</h4>
+                                    <span className="text-sm text-slate-400 block">{formatExperiencePeriod(exp)}</span>
+                                    <span className="text-xs text-slate-500 block">{exp.duration}</span>
+                                    <p className="text-sm text-slate-400 pt-1 leading-relaxed">{exp.description}</p>
                                 </div>
                             ))}
                         </div>
@@ -169,8 +169,8 @@ export default function Home({ user, services, educations, experiences, projects
                 {/* ➡️ KOLOM KANAN (My Portfolios / Daftar Project Horizontal) (lg:col-span-7) */}
                 {/* ======================================================== */}
                 <div className="lg:col-span-7 space-y-4">
-                    <div className="bg-slate-950/40 p-3 rounded-xl border border-slate-800 text-base font-bold text-slate-300">
-                        My Portfolios
+                    <div className="bg-slate-950/40 p-3 rounded-xl border border-slate-800 text-lg font-bold text-slate-300">
+                        My Projects
                     </div>
                     
                     {/* List Project */}
@@ -181,11 +181,11 @@ export default function Home({ user, services, educations, experiences, projects
                     </div>
 
                     <div className="text-center pt-4">
-                        <a href="/all-projects" className="text-sm text-blue-400 hover:underline">Explore my portfolio &rarr;</a>
+                        <a href="/all-projects" className="text-base text-blue-400 hover:underline">Explore my projects &rarr;</a>
                     </div>
 
                     <div className="space-y-4 pt-2">
-                        <div className="bg-slate-950/40 p-3 rounded-xl border border-slate-800 text-base font-bold text-slate-300">
+                        <div className="bg-slate-950/40 p-3 rounded-xl border border-slate-800 text-lg font-bold text-slate-300">
                             Certificates
                         </div>
 
@@ -207,9 +207,9 @@ export default function Home({ user, services, educations, experiences, projects
                                         )}
 
                                         <div className="min-w-0">
-                                            <h4 className="font-semibold text-white text-sm">{certificate.title}</h4>
-                                            <p className="text-xs text-slate-400 mt-1">{certificate.source}</p>
-                                            <p className="text-[11px] text-slate-500 mt-1">{formatMonthYear(certificate.date_event)}</p>
+                                            <h4 className="font-semibold text-white text-base">{certificate.title}</h4>
+                                            <p className="text-sm text-slate-400 mt-1">{certificate.source}</p>
+                                            <p className="text-xs text-slate-500 mt-1">{formatMonthYear(certificate.date_event)}</p>
                                         </div>
                                     </button>
                                 ))

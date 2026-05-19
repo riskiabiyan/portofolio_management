@@ -22,6 +22,11 @@ class Projects extends Model
         'repository_url',
     ];
 
+    public function project_images()
+    {
+        return $this->hasMany(ProjectImages::class, 'project_id');
+    }
+
     public function getThumbnailUrlAttribute(){
         return $this->thumbnail ? asset(Storage::url($this->thumbnail)) : null;
     }

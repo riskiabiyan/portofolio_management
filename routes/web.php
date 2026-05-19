@@ -6,6 +6,7 @@ use App\Models\Educations;
 use App\Models\Experiences;
 use App\Models\Projects;
 use App\Models\Services;
+use App\Models\TechStack;
 use App\Models\User;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
@@ -36,7 +37,7 @@ Route::get('/', function () {
     $services = Services::all();
     $educations = Educations::orderBy('start_date', 'desc')->get();
     $experiences = Experiences::orderBy('start_date', 'desc')->get(); 
-    $projects = Projects::with('tech_stacks')->latest()->take(5)->get();
+    $projects = Projects::with(['tech_stacks', 'project_images'])->latest()->take(5)->get();
     $certificates = Certificates::orderBy('date_event', 'desc')->get();
 
     return Inertia::render('Home', [
@@ -46,6 +47,16 @@ Route::get('/', function () {
         'experiences' => $experiences,
         'projects' => $projects,
         'certificates' => $certificates,
+    ]);
+});
+
+Route::get('/all-projects', function () {
+    $projects   = Projects::with(['tech_stacks', 'project_images'])->latest()->get();
+    $techStacks = TechStack::orderBy('name')->get();
+
+    return Inertia::render('Project', [
+        'projects'   => $projects,
+        'techStacks' => $techStacks,
     ]);
 });
 

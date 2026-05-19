@@ -58,8 +58,24 @@ class ProjectsResource extends Resource
                     ->relationship('tech_stacks', 'name')
                     ->multiple()
                     ->searchable()
+                    ->columnSpanFull()
                     ->preload()
                     ->required(),
+
+                Forms\Components\Repeater::make('project_images') 
+                    ->relationship() 
+                    ->schema([
+                        FileUpload::make('images') 
+                            ->required()
+                            ->image()
+                            ->directory('projects/gallery') 
+                            ->label('Image'),
+                    ])
+                    ->label('Project Gallery')
+                    ->addActionLabel('Add New Image')
+                    ->columnSpanFull()
+                    
+                    ->collapsible(),
             ]);
     }
 
